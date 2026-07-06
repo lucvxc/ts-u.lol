@@ -10,34 +10,17 @@ export default function Home() {
     const video = videoRef.current;
     if (!video) return;
 
-    const tryPlayLoud = () => {
-      video.volume = 1;
+    video.play().catch(() => {
+      video.muted = true;
+      video.play();
+    });
+
+    const unmute = () => {
       video.muted = false;
-      const p = video.play();
-      if (p && typeof p.then === "function") {
-        p.catch(() => {
-          video.muted = true;
-          video.play().catch(() => {});
-        });
-      }
+      video.play();
     };
-
-    tryPlayLoud();
-
-    const onInteract = () => {
-      tryPlayLoud();
-      window.removeEventListener("click", onInteract);
-      window.removeEventListener("keydown", onInteract);
-      window.removeEventListener("touchstart", onInteract);
-    };
-    window.addEventListener("click", onInteract);
-    window.addEventListener("keydown", onInteract);
-    window.addEventListener("touchstart", onInteract);
-    return () => {
-      window.removeEventListener("click", onInteract);
-      window.removeEventListener("keydown", onInteract);
-      window.removeEventListener("touchstart", onInteract);
-    };
+    window.addEventListener("click", unmute, { once: true });
+    return () => window.removeEventListener("click", unmute);
   }, []);
 
   return (
