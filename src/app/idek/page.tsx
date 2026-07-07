@@ -72,9 +72,12 @@ export default function Idek() {
         </div>
       </div>
 
-      <img
+      <Image
         src="https://images-ext-1.discordapp.net/external/sQoSYoGzLGmyQ7vF_8F8gRpwa1idVoTXlMvfhidOgEI/https/imgs.search.brave.com/KcC_eris5zcDH-Ox7k9Y0n9nbc4M52jXGZ6WSHsc6OU/rs%3Afit%3A860%3A0%3A0%3A0/g%3Ace/aHR0cHM6Ly9tZWRp/YTEudGVub3IuY29t/L20vajdfUUxfSTNT/eFFBQUFBZC9heWFu/b2tvamktZG9uJ3Qt/cmVhY3QtYXlhbm9r/b2ppLmdpZg.gif"
         alt=""
+        width={256}
+        height={144}
+        unoptimized
         className="absolute bottom-6 left-1/2 w-64 -translate-x-1/2 rounded-lg"
       />
     </div>

@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "pics.carti.club",
       },
+      {
+        protocol: "https",
+        hostname: "images-ext-1.discordapp.net",
+      },
     ],
   },
 };
