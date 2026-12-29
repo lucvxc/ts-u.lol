@@ -1,39 +1,12 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { FiDownload } from "react-icons/fi";
+import { Clip } from "@/components/Clip";
 
 export default function Idek() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.play().catch(() => {
-      video.muted = true;
-      video.play();
-    });
-
-    const unmute = () => {
-      video.muted = false;
-      video.play();
-    };
-    window.addEventListener("click", unmute, { once: true });
-    return () => window.removeEventListener("click", unmute);
-  }, []);
-
   return (
     <div className="relative flex h-screen w-screen items-center justify-center overflow-hidden bg-black font-sans">
-      <video
-        ref={videoRef}
+      <Clip
         src="https://pics.carti.club/IMG_7449.MP4"
-        autoPlay
-        loop
-        playsInline
-        preload="auto"
-        controls={false}
         className="absolute inset-0 h-full w-full transform-gpu object-cover will-change-transform"
       />
       <div className="absolute inset-0 bg-black/40" />
@@ -42,7 +15,7 @@ export default function Idek() {
         click anywhere for audio
       </p>
 
-      <div className="relative flex items-center gap-6 px-4">
+      <div className="relative flex items-center gap-6 px-4 max-md:flex-col">
         <Image
           src="https://pics.carti.club/image.png"
           alt=""

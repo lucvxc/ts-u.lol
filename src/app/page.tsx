@@ -1,70 +1,22 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { FaGithub } from "react-icons/fa";
+import { Ledger } from "@/components/Ledger";
+import { Maybach } from "@/components/Maybach";
+import { Tile } from "@/components/Tile";
 
 export default function Home() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.play().catch(() => {
-      video.muted = true;
-      video.play();
-    });
-
-    const unmute = () => {
-      video.muted = false;
-      video.play();
-    };
-    window.addEventListener("click", unmute, { once: true });
-    return () => window.removeEventListener("click", unmute);
-  }, []);
-
   return (
-    <div className="flex h-screen w-screen flex-col items-center justify-center overflow-hidden bg-black font-sans">
-      <main className="flex flex-col items-center justify-center px-4 pt-4">
-        <h1 className="text-center text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
-          site dedicated to ts u/nxynigga (nxyy)
-        </h1>
-        <p className="mt-2 text-xs text-zinc-400 sm:text-sm">
-          funded and developed by{" "}
-          <a
-            href="https://discord.gg/junebot"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-white underline-offset-4 hover:underline"
-          >
-            luc
-          </a>
-        </p>
-      </main>
-      <div className="flex flex-1 items-center justify-center w-full overflow-hidden">
-        <video
-          ref={videoRef}
-          src="https://cdn.june.lat/4vwbjs8.mp4"
-          autoPlay
-          loop
-          playsInline
-          controls={false}
-          className="max-h-[70vh] max-w-full object-contain"
-        />
+    <main className="flex min-h-dvh flex-col items-center overflow-x-clip px-4 pt-5 text-center max-sm:pt-10">
+      <h1 className="origin-top translate-y-[calc(var(--beat,0)*1.2rem)] scale-[calc(1+var(--beat,0)*0.035)] bg-linear-to-b from-white from-40% to-[#5b8cff] bg-clip-text text-[11.6vw] leading-none font-extrabold tracking-[-0.06em] whitespace-nowrap text-transparent uppercase">
+        this shit u HOF
+      </h1>
+      <nav className="mt-8 grid w-full max-w-4xl gap-3 sm:grid-cols-3">
+        <Tile href="/nxyy" name="nxyy" />
+        <Tile href="/navu" name="navu" />
+        <Tile href="/archive" name="archive" isOrange />
+      </nav>
+      <div className="mt-auto grid w-full max-w-7xl items-end sm:grid-cols-[2fr_3fr]">
+        <Ledger />
+        <Maybach />
       </div>
-      <footer className="flex flex-col items-center justify-center gap-2 pb-4">
-        <p className="text-xs text-zinc-400">
-          click anywhere to hear audio btw.
-        </p>
-        <a
-          href="https://github.com/lucvxc/ts-u.lol"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-white transition-colors hover:text-zinc-400"
-        >
-          <FaGithub className="h-6 w-6" />
-        </a>
-      </footer>
-    </div>
+    </main>
   );
 }

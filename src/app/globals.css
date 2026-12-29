@@ -9,6 +9,17 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-poppins);
+  --animate-shine: shine 2.5s ease-in-out infinite;
+
+  @keyframes shine {
+    from {
+      transform: translateX(-100%) skewX(-20deg);
+    }
+    60%,
+    to {
+      transform: translateX(400%) skewX(-20deg);
+    }
+  }
 }
 
 body {
